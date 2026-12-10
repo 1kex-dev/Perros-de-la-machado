@@ -69,7 +69,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #intro{background:radial-gradient(120% 90% at 50% 0%,#24507a 0%,#0d1e33 60%,#070f19 100%);justify-content:center;text-align:center;gap:14px}
 #intro h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,9vw,60px);line-height:.95;margin:0;color:var(--gold);text-shadow:3px 3px 0 var(--coral);letter-spacing:.02em;text-wrap:balance}
 #intro .sub{font-family:var(--display);font-size:13px;letter-spacing:.08em;color:var(--teal)}
-#coverBox{width:min(340px,66vw,calc(52vh*.8));aspect-ratio:4/5;margin:0 auto;flex:none;position:relative}
+#coverBox{width:min(200px,44vw,calc(33vh*.8));aspect-ratio:4/5;margin:0 auto;flex:none;position:relative}
 #coverCv{width:100%;height:100%;display:block;border-radius:16px;border:4px solid var(--gold);outline:3px solid var(--bone);outline-offset:-11px;box-shadow:0 8px 0 rgba(0,0,0,.4),0 18px 34px rgba(0,0,0,.55)}
 #news{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:14px;width:min(290px,78vw);z-index:12;cursor:pointer;display:none;text-align:left}
 #intro.show~#news{display:block}
@@ -82,7 +82,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #news h4{margin:0 0 4px;font-family:var(--display);font-weight:400;font-size:15px;color:#b5341f}
 #news p{margin:0;font-size:12.5px;line-height:1.35}
 #news .nfoot{font-size:10px;opacity:.7;margin-top:14px;text-align:right}
-#intro{padding-bottom:260px}
+#intro{padding-bottom:120px;gap:8px}
 @keyframes rvIn{0%{transform:scale(.2) rotate(-6deg);opacity:0}100%{transform:scale(1);opacity:1}}
 #nImg{display:block;width:100%;height:auto;max-height:150px;object-fit:cover;border-radius:8px;margin-bottom:6px}
 @keyframes bxsh{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
@@ -4604,19 +4604,14 @@ function drawLabExt(g,b){
  for(let i=0;i<Math.floor(w/26);i++){g.fillStyle=i%2?'#f5b53c':'#2a2a30';g.fillRect(x+6+i*26,y+h-13,26,9)}
  g.fillStyle='#c3d2dc';g.beginPath();g.ellipse(cx,y+2,w*.30,38,0,Math.PI,0);g.fill();
  g.strokeStyle='#8c9aa6';g.lineWidth=3;g.beginPath();g.ellipse(cx,y+2,w*.30,38,0,Math.PI,0);g.stroke();
- g.strokeStyle='#5a6a7a';g.lineWidth=6;g.beginPath();g.moveTo(cx,y-96);g.lineTo(cx,y-30);g.stroke();
- g.lineWidth=3;g.beginPath();g.moveTo(cx-16,y-80);g.lineTo(cx+16,y-80);g.moveTo(cx-11,y-62);g.lineTo(cx+11,y-62);g.stroke();
- g.fillStyle='#2fb7a6';g.beginPath();g.arc(cx,y-104,9,0,TAU);g.fill();g.strokeStyle='#f7f0de';g.lineWidth=2;g.stroke();
  g.fillStyle='#1a2a3a';g.fillRect(cx-50,y+40,100,96);g.fillStyle='rgba(90,220,160,.55)';g.fillRect(cx-44,y+46,88,84);
  g.fillStyle='#0a1420';g.beginPath();g.arc(cx,y+88,27,0,TAU);g.fill();g.fillStyle='#7af0b0';g.beginPath();g.arc(cx,y+88,20,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(cx-6,y+81,6,0,TAU);g.fill();
  g.fillStyle='#1a2a3a';g.fillRect(cx-64,y+6,128,28);g.strokeStyle='#f7f0de';g.lineWidth=2;g.strokeRect(cx-64,y+6,128,28);
  g.fillStyle='#f7f0de';g.font='700 15px Bungee, Impact, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('LABORATORIO',cx,y+21);
- g.fillStyle='#1a2a3a';g.fillRect(cx+82,y+4,52,70);g.strokeStyle='#f7f0de';g.lineWidth=2;g.strokeRect(cx+82,y+4,52,70);
- g.fillStyle='#7af0b0';g.fillRect(cx+101,y+14,14,10);g.beginPath();g.moveTo(cx+101,y+24);g.lineTo(cx+92,y+56);g.lineTo(cx+124,y+56);g.closePath();g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
  g.fillStyle='#5a6a7a';g.fillRect(x-10,y+34,12,h-52);g.fillRect(x+w-2,y+34,12,h-52);
  g.fillStyle='#2a1a10';g.fillRect(cx-22,y,44,12);g.fillStyle='#6a4326';g.fillRect(cx-18,y,40,10);
  awning(g,cx-44,y-4,88,22,'#fff6ea','#2a6a8a',-1);
- GLOWS.push([cx,y+88,130,.7]);GLOWS.push([cx,y-60,90,.5]);
+ GLOWS.push([cx,y+88,130,.7]);
 }
 {const _db=drawBuilding;drawBuilding=function(g,b){if(b.style==='lab')return drawLabExt(g,b);return _db(g,b)}}
 {const b=BUILD.find(x=>x.id==='d4');Object.assign(b,{c:'#9fb2c0',style:'lab',name:'Laboratorio de Fusión',place:'fusion',aw:['#fff6ea','#2a6a8a']});b.door={x:b.dx,y:b.y>=1300?b.y-16:b.y+b.h+16};
